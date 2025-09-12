@@ -2,25 +2,22 @@
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Sign in</title>
 </head>
 <body>
-<form th:action="@{/entity}" th:object="${entity}" th:method="post">
+<form th:action="@{/auth/register}" th:object="${user}" th:method="post">
   <label for="username">Имя:</label><br/>
-  <input type="text" id="username" th:field="*{name}"><br/>
-  <div style="color:red" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Ошибка</div><br/>
+  <input type="text" id="username" th:field="*{username}"><br/>
+  <div style="color:red" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Ошибка</div><br/>
 
-  <!-- Поле с email -->
   <label for="email">Email:</label><br/>
   <input type="email" id="email" th:field="*{email}"><br/>
   <div style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Ошибка</div><br/>
 
-  <!-- Числовое поле -->
-  <label for="age">Возраст:</label><br/>
-  <input type="number" id="age" th:field="*{age}"><br/>
-  <div style="color:red" th:if="${#fields.hasErrors('age')}" th:errors="*{age}">Ошибка</div><br/>
+  <label for="passowrd">Пароль:</label><br/>
+  <input type="passowrd" id="passowrd" th:field="*{passowrd}"><br/>
+  <div style="color:red" th:if="${#fields.hasErrors('passowrd')}" th:errors="*{passowrd}">Ошибка</div><br/>
 
-  <!-- Кнопка отправки -->
   <input type="submit" value="Сохранить">
 </form>
 </body>

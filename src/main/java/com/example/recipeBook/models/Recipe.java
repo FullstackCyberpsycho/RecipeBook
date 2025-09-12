@@ -40,4 +40,8 @@ public class Recipe {
     private String difficulty;
 
     private String image_url;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 }

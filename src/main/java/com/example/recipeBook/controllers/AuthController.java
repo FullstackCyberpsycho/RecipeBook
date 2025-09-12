@@ -6,7 +6,10 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/auth")
@@ -18,8 +21,9 @@ public class AuthController {
         this.services = services;
     }
 
+    @GetMapping("/options")
     public String authOptions() {
-        return "";
+        return "auth/options";
     }
 
     @GetMapping("/register")
@@ -27,8 +31,32 @@ public class AuthController {
         return "auth/register";
     }
 
-    @PostMapping
-    public void register(@Valid User user) {
-
+    @PostMapping("/register")
+    public String register(@ModelAttribute("user") @Valid User user, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "auth/register";
+        } else {
+            services.save(user);
+        }
+        return "redirect:/auth/options";
     }
+
+    @GetMapping("/login")
+    public String loginForm() {
+        return "auth/login";
+    }
+
+    @PostMapping("/login")
+    public String login(@ModelAttribute("user") @Valid User user, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "auth/login";
+        } else {
+            Optional<User> foundUser = services.findByEmailAndPassword(user.getEmail(), user.getPassword());
+            if (foundUser.isPresent()) {
+
+            }
+        }
+        return "redirect:/auth/options";
+    }
+
 }
